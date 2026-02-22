@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re-WEAR | Smart Thrift Fashion</title>
+    <!-- Use Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar (Hidden on Login/Register) -->
+    <nav id="navbar" class="hidden">
+        <div class="logo">
+            <img src="images/logo.png" alt="Re-WEAR Logo" class="logo-img">
+            <span>Re-WEAR</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+            <li><a href="#" onclick="navigateTo('outfits')">Outfits</a></li>
+            <li><a href="#" onclick="navigateTo('cart')">Cart <span id="cart-count">(0)</span></a></li>
+            <li><a href="#" onclick="logoutUser()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="app">
+
+        <!-- AUTH SECTION -->
+        <section id="auth-section" class="active-section">
+            <div class="auth-container">
+                <img src="images/logo.png" alt="Re-WEAR Logo" class="auth-logo">
+                <h1>Welcome to Re-WEAR</h1>
+                <p>Smart Outfit Builder for Unique You.</p>
+
+                <!-- Login Form -->
+                <div id="login-form-container">
+                    <h2>Login</h2>
+                    <form id="login-form">
+                        <input type="email" id="login-email" placeholder="Email" required>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+                    <p>Don't have an account? <a href="#" onclick="toggleAuth('register')">Register here</a></p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-form-container" class="hidden">
+                    <h2>Register</h2>
+                    <form id="register-form">
+                        <input type="text" id="reg-name" placeholder="Full Name" required>
+                        <input type="email" id="reg-email" placeholder="Email" required>
+                        <input type="password" id="reg-password" placeholder="Password" required>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </form>
+                    <p>Already have an account? <a href="#" onclick="toggleAuth('login')">Login here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOME SECTION -->
+        <section id="home-section" class="hidden">
+            <header class="hero">
+                <h1 id="welcome-msg">Welcome, User!</h1>
+                <p>Discover your unique style with our Smart Outfit Builder.</p>
+                <button class="btn-primary" onclick="navigateTo('outfits')">Start Styling</button>
+                <button class="btn-secondary" onclick="generateRandomOutfit()">Quick Outfit Gen</button>
+            </header>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Curated Bundles</h3>
+                    <p>No more matching headaches. Get full looks.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Only You</h3>
+                    <p>Unique items that no one else has.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Smart Builder</h3>
+                    <p>Let AI (our algo) style you today.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUTFITS SECTION -->
+        <section id="outfits-section" class="hidden">
+            <header class="section-header">
+                <h2>Smart Outfit Builder</h2>
+                <button class="btn-accent" onclick="generateRandomOutfit()">✨ Generate New Outfit</button>
+            </header>
+
+            <div id="outfit-grid" class="grid-container">
+                <!-- Outfits will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- CART SECTION -->
+        <section id="cart-section" class="hidden">
+            <h2>Your Shopping Cart</h2>
+            <div id="cart-items" class="cart-list">
+                <!-- Cart items injected here -->
+                <p>Your cart is empty.</p>
+            </div>
+            <div class="cart-summary">
+                <h3>Total: <span id="cart-total">$0.00</span></h3>
+
+                <div class="payment-methods">
+                    <h4>Select Payment Method:</h4>
+                    <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label>
+                    <label><input type="radio" name="payment" value="gcash"> GCash</label>
+                    <label><input type="radio" name="payment" value="card"> Credit/Debit Card</label>
+                </div>
+
+                <button class="btn-primary" onclick="proceedToCheckout()">Checkout</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
